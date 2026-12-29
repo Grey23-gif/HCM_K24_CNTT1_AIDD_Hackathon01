@@ -76,7 +76,7 @@ public class MealOrderService {
       final OrderStatus targetStatus = status;
       orders = orders.stream().filter(o -> o.getStatus() == targetStatus).toList();
     }
-    if (dateFilter != null) {
+    if (dateFilter != null && !dateFilter.isEmpty()) {
       LocalDate date = parseStrictDate(dateFilter, "date");
       orders = orders.stream().filter(o -> o.getDeliveryDate().equals(date)).toList();
     }

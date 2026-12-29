@@ -45,6 +45,8 @@ class OrderApiTest {
     mvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(createBody(6))).andExpect(status().isConflict());
     mvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(createBody(5))).andExpect(status().isCreated());
     mvc.perform(get("/api/orders").param("date","2026-12-18").param("status","PENDING")).andExpect(status().isOk()).andExpect(jsonPath("$.orders.length()").value(2));
+    mvc.perform(get("/api/orders").param("date", "").param("status", "PENDING"))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.orders.length()").value(2));
     mvc.perform(get("/api/orders").param("date","2026-13-01")).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").exists());
     assertEquals(60,menus.findById(menu.getId()).orElseThrow().getDailyLimit());
   }

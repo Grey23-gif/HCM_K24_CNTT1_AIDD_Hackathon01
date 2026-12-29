@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
 - Mã đề: 05
-- Họ và tên: **Cần người nộp điền**
-- Lớp: **Cần người nộp xác nhận**
-- Repository: https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon05
+- Họ và tên: **Nguyễn Trọng Đăng Dương**
+- Lớp: **K24_CNTT1**
+- Repository: https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01
 - Hệ điều hành: Windows
 - Java: Oracle GraalVM 17.0.12; Node.js: 22.18.0
 - Ngày chạy kiểm chứng: 2026-12-29; TODAY nghiệp vụ giữ nguyên 2026-12-16.
@@ -98,7 +98,7 @@ dist/assets/index-DUwkoIFA.js   151.82 kB │ gzip: 48.86 kB
 ✓ built in 606ms
 ```
 
-Không sửa SQL gốc hoặc sample-agent.diff. Thay đổi nằm trong backend/frontend, kiểm thử và tài liệu bàn giao. `.env`, build, .gradle, node_modules và dist không được Git theo dõi. Họ tên/lớp cần người nộp điền; tên repository hiện có kết thúc Hackathon05, cần người nộp kiểm tra với quy định tên Hackathon01 của đề.
+Không sửa SQL gốc hoặc sample-agent.diff. Thay đổi nằm trong backend/frontend, kiểm thử và tài liệu bàn giao. RUNNING.md là hướng dẫn chạy; verify_api.py và verify_concurrency.py là script kiểm chứng; evidence/* chứa phản hồi và log thực tế phục vụ chấm bài. `.env`, build, .gradle, node_modules và dist không được Git theo dõi.
 
 ### Nhật ký HTTP thực tế
 
