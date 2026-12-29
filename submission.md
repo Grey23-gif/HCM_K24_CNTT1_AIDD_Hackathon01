@@ -100,6 +100,72 @@ dist/assets/index-DUwkoIFA.js   151.82 kB │ gzip: 48.86 kB
 
 Không sửa SQL gốc hoặc sample-agent.diff. Thay đổi nằm trong backend/frontend, kiểm thử và tài liệu bàn giao. RUNNING.md là hướng dẫn chạy; verify_api.py và verify_concurrency.py là script kiểm chứng; evidence/* chứa phản hồi và log thực tế phục vụ chấm bài. `.env`, build, .gradle, node_modules và dist không được Git theo dõi.
 
+### Kết quả Git trực tiếp
+
+Snapshot thực tế tại commit `6f76b46`, trước commit bổ sung bản ghi này. Kết quả `git status` bên dưới ghi nhận working tree clean. Bản gốc cũng lưu tại [evidence/git-results.txt](evidence/git-results.txt).
+
+```text
+$ git log --oneline
+6f76b46 fix: accept empty date filter and polish submission documents
+b2805e5 docs: capture clean Git handover checks
+ad71570 test: record MySQL evidence and complete submission
+95e9a5c feat: connect React order actions history and reporting
+3ccefa1 feat: complete order lifecycle persistence and daily reports
+f0c8da3 docs: define business rules and implementation checks
+3ede7fc push
+
+$ git diff --stat 3ede7fc HEAD
+ .gitignore                                         |   8 +
+ AGENTS.md                                          |  25 +
+ PLAN.md                                            |  32 +
+ RUNNING.md                                         |  21 +
+ SPEC.md                                            |  77 ++
+ cateringbox-order/backend/build.gradle             |   1 +
+ .../controller/MealOrderController.java            |  17 +-
+ .../cateringbox/controller/ReportController.java   |  11 +
+ .../com/cateringbox/dto/ChangeQuantityRequest.java |   2 +
+ .../com/cateringbox/dto/DeliverOrderRequest.java   |   2 +
+ .../exception/GlobalExceptionHandler.java          |  14 +
+ .../com/cateringbox/model/QuantityChangeLog.java   |  26 +
+ .../repository/MealOrderRepository.java            |   3 +
+ .../cateringbox/repository/MenuItemRepository.java |   3 +
+ .../repository/QuantityChangeLogRepository.java    |   5 +
+ .../com/cateringbox/service/MealOrderService.java  | 113 ++-
+ .../src/main/resources/application.properties      |   4 +
+ .../test/java/com/cateringbox/OrderApiTest.java    | 123 +++
+ .../java/com/cateringbox/service/MoneyTest.java    |  25 +
+ cateringbox-order/frontend/src/App.jsx             | 205 ++---
+ cateringbox-order/frontend/src/api/ordersApi.js    |  11 +-
+ cateringbox-order/frontend/src/styles.css          |  10 +
+ evidence/api-results.json                          | 977 +++++++++++++++++++++
+ evidence/concurrency-results.json                  |  47 +
+ evidence/git-results.txt                           |  45 +
+ evidence/restart-history.json                      |  35 +
+ evidence/test-summary.json                         |  14 +
+ submission.md                                      | 208 +++--
+ verify_api.py                                      |  69 ++
+ verify_concurrency.py                              |  21 +
+ 30 files changed, 1973 insertions(+), 181 deletions(-)
+
+$ git status
+On branch master
+Your branch is ahead of 'origin/master' by 6 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git remote -v
+origin	https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git (fetch)
+origin	https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git (push)
+```
+
+### Kiểm tra bổ sung trước bàn giao
+
+- `GET /api/orders?date=&status=PENDING`: kiểm thử tích hợp MockMvc/H2 trả 200, áp dụng lọc PENDING và bỏ qua ngày rỗng.
+- `./gradlew.bat test --console=plain`: BUILD SUCCESSFUL; 11 tests, 0 failures/errors sau thay đổi lọc ngày rỗng.
+- `origin` đã trỏ tới `https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git`; repository đích tồn tại. Kết quả push cần được xác nhận riêng sau khi chạy.
+- Kiểm tra lại công cụ trình duyệt: browser access host và native pipe vẫn không khả dụng. Chưa có bằng chứng UI/F5/Console, không đánh dấu đã kiểm chứng.
+
 ### Nhật ký HTTP thực tế
 
 Các phản hồi chi tiết nằm trong JSON; bảng sau liệt kê nguyên đầu vào và HTTP status của 46 lần gọi đã chạy:
@@ -152,7 +218,3 @@ Các phản hồi chi tiết nằm trong JSON; bảng sau liệt kê nguyên đ�
 | 44 | POST `/orders/4/deliver` | `null` | 409 |
 | 45 | POST `/orders/999999/deliver` | `null` | 404 |
 | 46 | GET `/menu-items` | `null` | 200 |
-
-### Kết quả Git
-
-Kết quả thực tế sau commit ad71570, trước commit lưu kết quả Git: [evidence/git-results.txt](evidence/git-results.txt). git status ghi nhận working tree clean.
