@@ -163,7 +163,7 @@ origin	https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git (push)
 
 - `GET /api/orders?date=&status=PENDING`: kiểm thử tích hợp MockMvc/H2 trả 200, áp dụng lọc PENDING và bỏ qua ngày rỗng.
 - `./gradlew.bat test --console=plain`: BUILD SUCCESSFUL; 11 tests, 0 failures/errors sau thay đổi lọc ngày rỗng.
-- `origin` đã trỏ tới `https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git`; repository đích tồn tại. Kết quả push cần được xác nhận riêng sau khi chạy.
+- `origin` đã trỏ tới `https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git`; repository đích tồn tại. Đã push thành công lên nhánh master; kiểm tra git ls-remote xác nhận HEAD trên GitHub trùng HEAD local tại lần kiểm tra.
 - Kiểm tra lại công cụ trình duyệt: browser access host và native pipe vẫn không khả dụng. Chưa có bằng chứng UI/F5/Console, không đánh dấu đã kiểm chứng.
 
 ### Nhật ký HTTP thực tế
