@@ -69,7 +69,20 @@ Các ca số tiền độc lập chạy bằng JUnit và MockMvc/H2:
 - `MoneyTest`: thêm 15 suất đơn giá 45.000 → 652.500; VAT tại điểm 500 VND làm tròn lên; phí trễ 29/30 phút đúng ranh giới.
 - `reportUsesEveryMenuAndRoundsHalfUp`: 90/240 → 38%; không có món → 0%, không chia cho 0.
 
-Giao diện đã nối đủ thao tác và build thành công. **Chưa kiểm chứng thao tác trực tiếp, tải lại trang và Console trong trình duyệt** vì browser access host và native pipe của công cụ không khả dụng. Không coi các bước này là đã đạt kiểm thử giao diện. Dữ liệu tồn tại sau khởi động lại backend đã được kiểm tra qua HTTP như mục 3.
+Giao diện đã nối đủ thao tác và build thành công. Người nộp đã trực tiếp kiểm chứng trên trình duyệt và xác nhận tất cả các bước dưới đây đều đạt. Kết quả kiểm thử thủ công do người nộp xác nhận; kết quả API và kiểm thử tự động được lưu riêng trong các tệp bằng chứng.
+
+| Thao tác kiểm chứng trên trình duyệt | Kết quả người nộp xác nhận |
+|---|---|
+| Tạo đơn UI Test, ngày giao 2026-12-26, 5 suất | PASS — tạo thành công, đơn xuất hiện trong danh sách |
+| Lọc đồng thời ngày giao và trạng thái Chờ xác nhận | PASS — hiển thị đơn phù hợp |
+| Xác nhận đơn | PASS — chuyển sang Đã xác nhận |
+| Tăng số suất từ 5 lên 6 và mở lịch sử | PASS — cập nhật số suất, hiển thị phí và dòng lịch sử 5 → 6 |
+| Nhấn F5, tìm lại đơn và mở lịch sử | PASS — dữ liệu và lịch sử vẫn còn |
+| Giao đơn #1 đúng ngày, trễ 0 phút trên dữ liệu mẫu | PASS — tổng tiền 1.531.000 VND |
+| Báo cáo ngày 2026-12-15 | PASS — 4 đơn, 100 suất, 40%, doanh thu 5.338.000 VND |
+| Kiểm tra DevTools Console khi thực hiện các thao tác | PASS — không có lỗi đỏ |
+
+Dữ liệu tồn tại sau khởi động lại backend cũng đã được kiểm tra qua HTTP như mục 3.
 
 ## 5. Phản biện sample-agent.diff
 
@@ -164,7 +177,7 @@ origin	https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git (push)
 - `GET /api/orders?date=&status=PENDING`: kiểm thử tích hợp MockMvc/H2 trả 200, áp dụng lọc PENDING và bỏ qua ngày rỗng.
 - `./gradlew.bat test --console=plain`: BUILD SUCCESSFUL; 11 tests, 0 failures/errors sau thay đổi lọc ngày rỗng.
 - `origin` đã trỏ tới `https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon01.git`; repository đích tồn tại. Đã push thành công lên nhánh master; kiểm tra git ls-remote xác nhận HEAD trên GitHub trùng HEAD local tại lần kiểm tra.
-- Kiểm tra lại công cụ trình duyệt: browser access host và native pipe vẫn không khả dụng. Chưa có bằng chứng UI/F5/Console, không đánh dấu đã kiểm chứng.
+- Kiểm chứng trình duyệt thủ công đã hoàn tất: người nộp xác nhận toàn bộ luồng tạo/lọc/xác nhận/tăng suất/lịch sử, F5, giao đơn, báo cáo và Console đều PASS; xem bảng tại mục 4.
 
 ### Nhật ký HTTP thực tế
 
