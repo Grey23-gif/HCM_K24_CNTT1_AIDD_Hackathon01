@@ -152,3 +152,7 @@ Các phản hồi chi tiết nằm trong JSON; bảng sau liệt kê nguyên đ�
 | 44 | POST `/orders/4/deliver` | `null` | 409 |
 | 45 | POST `/orders/999999/deliver` | `null` | 404 |
 | 46 | GET `/menu-items` | `null` | 200 |
+
+### Kết quả Git
+
+Kết quả thực tế sau commit ad71570, trước commit lưu kết quả Git: [evidence/git-results.txt](evidence/git-results.txt). git status ghi nhận working tree clean.

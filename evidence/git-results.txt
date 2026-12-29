@@ -1,0 +1,45 @@
+$ git log --oneline
+ad71570 test: record MySQL evidence and complete submission
+95e9a5c feat: connect React order actions history and reporting
+3ccefa1 feat: complete order lifecycle persistence and daily reports
+f0c8da3 docs: define business rules and implementation checks
+3ede7fc push
+
+$ git diff --stat 3ede7fc HEAD
+ .gitignore                                         |   8 +
+ AGENTS.md                                          |   4 +
+ PLAN.md                                            |   6 +
+ RUNNING.md                                         |  21 +
+ SPEC.md                                            |  12 +
+ cateringbox-order/backend/build.gradle             |   1 +
+ .../controller/MealOrderController.java            |  17 +-
+ .../cateringbox/controller/ReportController.java   |  11 +
+ .../com/cateringbox/dto/ChangeQuantityRequest.java |   2 +
+ .../com/cateringbox/dto/DeliverOrderRequest.java   |   2 +
+ .../exception/GlobalExceptionHandler.java          |  14 +
+ .../com/cateringbox/model/QuantityChangeLog.java   |  26 +
+ .../repository/MealOrderRepository.java            |   3 +
+ .../cateringbox/repository/MenuItemRepository.java |   3 +
+ .../repository/QuantityChangeLogRepository.java    |   5 +
+ .../com/cateringbox/service/MealOrderService.java  | 113 ++-
+ .../src/main/resources/application.properties      |   4 +
+ .../test/java/com/cateringbox/OrderApiTest.java    | 121 +++
+ .../java/com/cateringbox/service/MoneyTest.java    |  25 +
+ cateringbox-order/frontend/src/App.jsx             | 205 ++---
+ cateringbox-order/frontend/src/api/ordersApi.js    |  11 +-
+ cateringbox-order/frontend/src/styles.css          |  10 +
+ evidence/api-results.json                          | 977 +++++++++++++++++++++
+ evidence/concurrency-results.json                  |  47 +
+ evidence/restart-history.json                      |  35 +
+ evidence/test-summary.json                         |  14 +
+ submission.md                                      | 204 +++--
+ verify_api.py                                      |  69 ++
+ verify_concurrency.py                              |  21 +
+ 29 files changed, 1810 insertions(+), 181 deletions(-)
+
+$ git status
+On branch master
+Your branch is ahead of 'origin/master' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
