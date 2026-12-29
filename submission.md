@@ -1,80 +1,154 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
-- **Mã đề:** 05
-- **Họ và tên:**
-- **Lớp:**
-- **Link repository GitHub:**
-- **Hệ điều hành:** (Windows / macOS)
-- **Phiên bản Java, Node.js:**
+- Mã đề: 05
+- Họ và tên: **Cần người nộp điền**
+- Lớp: **Cần người nộp xác nhận**
+- Repository: https://github.com/Grey23-gif/HCM_K24_CNTT1_AIDD_Hackathon05
+- Hệ điều hành: Windows
+- Java: Oracle GraalVM 17.0.12; Node.js: 22.18.0
+- Ngày chạy kiểm chứng: 2026-12-29; TODAY nghiệp vụ giữ nguyên 2026-12-16.
 
----
+## 1. Tài liệu chuẩn bị
 
-## 1. Tài liệu chuẩn bị trước khi giao việc cho agent (mục 4.5)
+- [AGENTS.md](AGENTS.md): quy ước tên, phạm vi sửa, lỗi HTTP và lệnh kiểm chứng.
+- [SPEC.md](SPEC.md): nghiệp vụ, API, trường hợp biên và phạm vi không làm.
+- [PLAN.md](PLAN.md): các bước triển khai và cách kiểm.
+- Quyết định tăng suất sau giờ chốt: mục **Kitchen cutoff decision** trong SPEC.md. Không cho tăng với đơn giao ngày mai, trả 409; lý do bếp đã chốt. Ca thử: đơn #3 giao 2026-12-17, tăng 25 lên 26 → 409. Tạo/xác nhận không chịu hạn chế này.
+- [RUNNING.md](RUNNING.md): hướng dẫn chạy và tái hiện kết quả.
 
-Ghi đường dẫn các tệp quy ước dự án, đặc tả và kế hoạch trong repository (giảng viên chấm trực tiếp trên các tệp này). Ghi rõ tệp và mục chứa quyết định của bạn về trường hợp tăng suất sau giờ chốt bếp (mục 4.3):
+## 2. Bằng chứng mục 4.1
 
-```text
-(Ghi tại đây)
-```
+Chạy `python verify_api.py` tại gốc repository với backend thật cổng 8080 và MySQL 8.0.44 sau khi nạp SQL gốc. Dữ liệu ban đầu có 22 đơn. Script không tự reset DB. Phản hồi nguyên bản: [evidence/api-results.json](evidence/api-results.json).
 
----
+| Ca đã chạy | Kết quả thực tế |
+|---|---|
+| Món 4, giao 2026-12-19, đặt 10 suất | 409; không đủ suất |
+| Cùng món/ngày, đặt 5 suất | 201 |
+| Đặt 4 suất hoặc ngày giao bằng TODAY | 400 |
+| Lọc date=2026-12-18 | #5, #6, #7, #8 |
+| Kèm status=PENDING | #5, #7 |
+| Ngày 2026-13-01 / trạng thái INVALID | 400 / 400 |
+| Xác nhận #2 giao hôm nay | 200, CONFIRMED |
+| Xác nhận #2 lần nữa / ID 999999 | 409 / 404 |
 
-## 2. Bằng chứng chạy thật – mục 4.1 (Sửa lỗi tạo đơn, lọc theo ngày giao, xác nhận đơn)
+Ca ngày xác nhận đã qua được chạy trong `OrderApiTest.confirmationAndDeliveryTransitions`: 409. Đây là kiểm thử tích hợp HTTP bằng MockMvc/H2, không phải phản hồi từ MySQL.
 
-Ghi đầu vào và kết quả chạy thật: ca thành công và ca lỗi (VD: tạo đơn vượt số suất còn lại, tạo đơn bằng đúng số suất còn lại, lọc ngày `2026-12-18` kèm trạng thái, ngày sai, xác nhận đơn đã qua ngày giao, xác nhận đơn không tồn tại).
+## 3. Bằng chứng mục 4.2
 
-```shell
-(Lệnh hoặc thao tác đã chạy)
-```
+| Ca đã chạy với MySQL | Kết quả thực tế |
+|---|---|
+| #5 tăng 40 → 46, còn 5 suất | 409; GET trước/sau giống nhau, không thêm lịch sử |
+| #5 tăng 40 → 45 | 200; fee 225.000; baseAmount vẫn 1.800.000; history có 1 dòng |
+| #10 tăng 20 → 35, unitPrice 55.000 | 200; fee 797.500 |
+| #7 tăng 20 → 21 → 22, rồi yêu cầu 23 | 200, 200, 409 |
+| #9 đã tăng 2 lần, yêu cầu 19 | 409 |
+| Thiếu newQuantity, không tăng, thêm 31, số thập phân, chuỗi số | 400 |
+| #3 giao ngày mai / #1 giao hôm nay / #8 CANCELLED | 409 |
+| ID không tồn tại | 404 |
 
-```text
-(Kết quả)
-```
+Đã dừng backend, khởi động lại và GET `/api/orders/5`: quantity=45, history vẫn có một dòng. Phản hồi sau khởi động lại: [evidence/restart-history.json](evidence/restart-history.json). Hibernate đã tạo bảng lịch sử sau khi khởi động từ init.sql gốc.
 
----
+Kiểm tra đồng thời thật với MySQL: hai POST đặt 20 suất món 6 vào cùng ngày còn 30 suất → một 201 và một 409. Xem [evidence/concurrency-results.json](evidence/concurrency-results.json), tái hiện bằng `python verify_concurrency.py` trên dữ liệu sạch.
 
-## 3. Bằng chứng chạy thật – mục 4.2 (Tăng suất và lịch sử)
+## 4. Bằng chứng mục 4.3
 
-Ghi các ca: thêm 1–10 suất, thêm từ 11 suất, thêm vượt số suất còn lại, tăng suất lần 3, số suất mới sai, đơn đã tới ngày giao, xem lịch sử.
+| Ca đã chạy với MySQL | Kết quả thực tế |
+|---|---|
+| Giao #1, không nhập lateMinutes | 200; phí 68.000, VAT 113.000, tổng 1.531.000 |
+| Giao #2 sau khi xác nhận, trễ 30 phút | 200; serviceFee=0 |
+| Giao #20 trễ 29 phút | 200; serviceFee=55.000 |
+| lateMinutes âm / thập phân / chuỗi không phải số | 400 |
+| Giao #3 sai ngày / #4 chưa xác nhận / ID thiếu | 409 / 409 / 404 |
+| Xác nhận hoặc tăng suất #1 sau DELIVERED | 409 |
+| Báo cáo 2026-12-15 | 4 đơn, 100 suất, tổng capacity=250, 40%, doanh thu 5.338.000 |
+| Báo cáo thiếu ngày / ngày 2026-02-30 | 400 / 400 |
 
-```shell
-(Lệnh hoặc thao tác đã chạy)
-```
+Các ca số tiền độc lập chạy bằng JUnit và MockMvc/H2:
 
-```text
-(Kết quả)
-```
+- `deliveryFeeCapAndUpwardRoundingThroughApi`: tạm tính 3.200.000 → phí 150.000; 1.224.000 → phí 62.000.
+- `MoneyTest`: thêm 15 suất đơn giá 45.000 → 652.500; VAT tại điểm 500 VND làm tròn lên; phí trễ 29/30 phút đúng ranh giới.
+- `reportUsesEveryMenuAndRoundsHalfUp`: 90/240 → 38%; không có món → 0%, không chia cho 0.
 
----
+Giao diện đã nối đủ thao tác và build thành công. **Chưa kiểm chứng thao tác trực tiếp, tải lại trang và Console trong trình duyệt** vì browser access host và native pipe của công cụ không khả dụng. Không coi các bước này là đã đạt kiểm thử giao diện. Dữ liệu tồn tại sau khởi động lại backend đã được kiểm tra qua HTTP như mục 3.
 
-## 4. Bằng chứng chạy thật – mục 4.3 (Giao đơn và báo cáo)
+## 5. Phản biện sample-agent.diff
 
-Ghi các ca: giao đúng giờ, phí dịch vụ chạm trần, giao trễ từ 30 phút, số phút trễ sai, giao đơn chưa xác nhận hoặc chưa tới ngày giao, tăng suất sau giờ chốt bếp (theo quyết định của bạn), báo cáo một ngày, báo cáo sai tham số.
-
-```shell
-(Lệnh hoặc thao tác đã chạy)
-```
-
-```text
-(Kết quả)
-```
-
----
-
-## 5. Phản biện mã agent – mục 4.4 (`sample-agent.diff`)
-
-| STT | Đoạn mã lỗi | Hậu quả khi chạy thật (ví dụ bằng dữ liệu mẫu) | Cách sửa đúng |
+| STT | Đoạn mã lỗi | Hậu quả và ví dụ dữ liệu mẫu | Cách sửa |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `if (date != null) { ... } else { ... if (status != null) ... }` trong listOrders | Có date thì không lọc status. `date=2026-12-18&status=PENDING` trả cả #6 CONFIRMED và #8 CANCELLED thay vì chỉ #5, #7. | Lọc status sau khi chọn tập đơn theo ngày; luôn kết hợp hai điều kiện. |
+| 2 | `menuItem.setDailyLimit(menuItem.getDailyLimit() - usedBoxes)` trong remainingBoxes | Làm đổi giới hạn gốc thành số còn lại. Tăng #5 khi #5/#6 đang giữ 55/60 suất làm dailyLimit từ 60 thành 5; trong transaction Hibernate có thể ghi giá trị 5 vào menu_items. Các yêu cầu sau tính sai sức chứa. | Chỉ trả phép tính bằng biến cục bộ, không sửa entity; dailyLimit luôn giữ 60. |
+| 3 | `order.getDeliveryDate().isBefore(today)` trong changeQuantity | Bỏ sót ngày giao bằng TODAY. #1 giao 2026-12-16, CONFIRMED, 30 suất: yêu cầu lên 31 có thể được chấp nhận, trái yêu cầu đã tới ngày giao phải 409. | Chặn `!deliveryDate.isAfter(today)`; áp dụng thêm chính sách ngày mai riêng theo đặc tả. |
 
----
+Không sửa hoặc áp dụng sample-agent.diff.
 
-## 6. Git, phạm vi sửa và build (mục 4.5)
+## 6. Git, phạm vi sửa và build
 
-Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status` và `npm run build` (trong `frontend/`). Ghi 1–2 câu nhận xét: có tệp nào bị sửa ngoài phạm vi không.
+Commit nền có sẵn: `3ede7fc push`. Không viết lại lịch sử. Đã có ít nhất ba commit triển khai sau commit nền.
+
+Lệnh backend: `./gradlew.bat test bootJar --console=plain` với JAVA_HOME trỏ JDK 17. Build thành công; lần chạy test cuối được thống kê từ XML tại [evidence/test-summary.json](evidence/test-summary.json).
+
+Lệnh frontend: `npm run build`:
 
 ```text
-(Dán kết quả tại đây)
+vite v5.4.21 building for production...
+✓ 32 modules transformed.
+dist/index.html                   0.42 kB │ gzip:  0.29 kB
+dist/assets/index-DivpMAEW.css    1.38 kB │ gzip:  0.63 kB
+dist/assets/index-DUwkoIFA.js   151.82 kB │ gzip: 48.86 kB
+✓ built in 606ms
 ```
+
+Không sửa SQL gốc hoặc sample-agent.diff. Thay đổi nằm trong backend/frontend, kiểm thử và tài liệu bàn giao. `.env`, build, .gradle, node_modules và dist không được Git theo dõi. Họ tên/lớp cần người nộp điền; tên repository hiện có kết thúc Hackathon05, cần người nộp kiểm tra với quy định tên Hackathon01 của đề.
+
+### Nhật ký HTTP thực tế
+
+Các phản hồi chi tiết nằm trong JSON; bảng sau liệt kê nguyên đầu vào và HTTP status của 46 lần gọi đã chạy:
+
+| # | Request | Body | HTTP |
+|---|---|---|---|
+| 1 | GET `/health` | `null` | 200 |
+| 2 | GET `/reports?date=2026-12-15` | `null` | 200 |
+| 3 | GET `/reports` | `null` | 400 |
+| 4 | GET `/reports?date=2026-02-30` | `null` | 400 |
+| 5 | GET `/orders?date=2026-12-18` | `null` | 200 |
+| 6 | GET `/orders?date=2026-12-18&status=PENDING` | `null` | 200 |
+| 7 | GET `/orders?date=2026-13-01` | `null` | 400 |
+| 8 | GET `/orders?status=INVALID` | `null` | 400 |
+| 9 | POST `/orders` | `{"menuItemId": 4, "companyName": "Capacity verification", "deliveryDate": "2026-12-19", "quantity": 10}` | 409 |
+| 10 | POST `/orders` | `{"menuItemId": 4, "companyName": "Capacity verification", "deliveryDate": "2026-12-19", "quantity": 4}` | 400 |
+| 11 | POST `/orders` | `{"menuItemId": 4, "companyName": "Capacity verification", "deliveryDate": "2026-12-16", "quantity": 10}` | 400 |
+| 12 | POST `/orders` | `{"menuItemId": 4, "companyName": "Capacity verification", "deliveryDate": "2026-12-19", "quantity": 5}` | 201 |
+| 13 | POST `/orders/2/confirm` | `null` | 200 |
+| 14 | POST `/orders/2/confirm` | `null` | 409 |
+| 15 | POST `/orders/999999/confirm` | `null` | 404 |
+| 16 | GET `/orders/5` | `null` | 200 |
+| 17 | POST `/orders/5/quantity` | `{"newQuantity": 46}` | 409 |
+| 18 | GET `/orders/5` | `null` | 200 |
+| 19 | POST `/orders/5/quantity` | `{"newQuantity": 45}` | 200 |
+| 20 | GET `/orders/5` | `null` | 200 |
+| 21 | POST `/orders/5/quantity` | `{}` | 400 |
+| 22 | POST `/orders/5/quantity` | `{"newQuantity": 45}` | 400 |
+| 23 | POST `/orders/5/quantity` | `{"newQuantity": 76}` | 400 |
+| 24 | POST `/orders/5/quantity` | `{"newQuantity": 45.5}` | 400 |
+| 25 | POST `/orders/5/quantity` | `{"newQuantity": "46"}` | 400 |
+| 26 | POST `/orders/9/quantity` | `{"newQuantity": 19}` | 409 |
+| 27 | POST `/orders/3/quantity` | `{"newQuantity": 26}` | 409 |
+| 28 | POST `/orders/1/quantity` | `{"newQuantity": 31}` | 409 |
+| 29 | POST `/orders/8/quantity` | `{"newQuantity": 13}` | 409 |
+| 30 | POST `/orders/999999/quantity` | `{"newQuantity": 6}` | 404 |
+| 31 | POST `/orders/10/quantity` | `{"newQuantity": 35}` | 200 |
+| 32 | POST `/orders/7/quantity` | `{"newQuantity": 21}` | 200 |
+| 33 | POST `/orders/7/quantity` | `{"newQuantity": 22}` | 200 |
+| 34 | POST `/orders/7/quantity` | `{"newQuantity": 23}` | 409 |
+| 35 | POST `/orders/1/deliver` | `{"lateMinutes": -1}` | 400 |
+| 36 | POST `/orders/1/deliver` | `{"lateMinutes": 1.5}` | 400 |
+| 37 | POST `/orders/1/deliver` | `{"lateMinutes": "abc"}` | 400 |
+| 38 | POST `/orders/1/deliver` | `null` | 200 |
+| 39 | POST `/orders/2/deliver` | `{"lateMinutes": 30}` | 200 |
+| 40 | POST `/orders/20/deliver` | `{"lateMinutes": 29}` | 200 |
+| 41 | POST `/orders/1/confirm` | `null` | 409 |
+| 42 | POST `/orders/1/quantity` | `{"newQuantity": 31}` | 409 |
+| 43 | POST `/orders/3/deliver` | `null` | 409 |
+| 44 | POST `/orders/4/deliver` | `null` | 409 |
+| 45 | POST `/orders/999999/deliver` | `null` | 404 |
+| 46 | GET `/menu-items` | `null` | 200 |

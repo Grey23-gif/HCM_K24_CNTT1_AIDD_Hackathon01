@@ -98,4 +98,24 @@ class OrderApiTest {
     mvc.perform(get("/api/reports").param("date",today.toString())).andExpect(status().isOk()).andExpect(jsonPath("$.orderCount").value(1)).andExpect(jsonPath("$.totalQuantity").value(30)).andExpect(jsonPath("$.occupancyPercent").value(50)).andExpect(jsonPath("$.revenue").value(1458000));
     mvc.perform(get("/api/reports").param("date",today.minusDays(1).toString())).andExpect(status().isOk()).andExpect(jsonPath("$.orderCount").value(0));
   }
+  @Test void deliveryFeeCapAndUpwardRoundingThroughApi() throws Exception {
+    MealOrder capped=order(5,OrderStatus.CONFIRMED,0);
+    capped.setBaseAmount(3200000); orders.save(capped);
+    mvc.perform(post("/api/orders/"+capped.getId()+"/deliver")).andExpect(status().isOk())
+      .andExpect(jsonPath("$.order.serviceFee").value(150000));
+    MealOrder rounded=order(5,OrderStatus.CONFIRMED,0);
+    rounded.setBaseAmount(1224000); orders.save(rounded);
+    mvc.perform(post("/api/orders/"+rounded.getId()+"/deliver")).andExpect(status().isOk())
+      .andExpect(jsonPath("$.order.serviceFee").value(62000));
+  }
+  @Test void reportUsesEveryMenuAndRoundsHalfUp() throws Exception {
+    menu.setDailyLimit(120); menus.save(menu);
+    MenuItem other=new MenuItem(); other.setName("Other meal"); other.setUnitPrice(10000); other.setDailyLimit(120); menus.save(other);
+    order(90,OrderStatus.DELIVERED,-1);
+    mvc.perform(get("/api/reports").param("date",today.minusDays(1).toString())).andExpect(status().isOk())
+      .andExpect(jsonPath("$.capacity").value(240)).andExpect(jsonPath("$.occupancyPercent").value(38));
+    orders.deleteAll(); menus.deleteAll();
+    mvc.perform(get("/api/reports").param("date",today.toString())).andExpect(status().isOk())
+      .andExpect(jsonPath("$.occupancyPercent").value(0));
+  }
 }

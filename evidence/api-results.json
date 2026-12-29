@@ -1,0 +1,977 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "body": null,
+    "status": 200,
+    "response": {
+      "ok": true,
+      "today": "2026-12-16"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports?date=2026-12-15",
+    "body": null,
+    "status": 200,
+    "response": {
+      "totalQuantity": 100,
+      "revenue": 5338000,
+      "capacity": 250,
+      "occupancyPercent": 40,
+      "orderCount": 4,
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date must be a valid YYYY-MM-DD date"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports?date=2026-02-30",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date is not a valid calendar date"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders?date=2026-12-18",
+    "body": null,
+    "status": 200,
+    "response": {
+      "orders": [
+        {
+          "id": 5,
+          "menuItem": {
+            "id": 1,
+            "name": "Com ga xoi mo",
+            "unitPrice": 45000,
+            "dailyLimit": 60
+          },
+          "companyName": "Cong ty Tan Tien",
+          "deliveryDate": "2026-12-18",
+          "quantity": 40,
+          "unitPrice": 45000,
+          "baseAmount": 1800000,
+          "status": "PENDING",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        },
+        {
+          "id": 6,
+          "menuItem": {
+            "id": 1,
+            "name": "Com ga xoi mo",
+            "unitPrice": 45000,
+            "dailyLimit": 60
+          },
+          "companyName": "Cong ty Dai Duong",
+          "deliveryDate": "2026-12-18",
+          "quantity": 15,
+          "unitPrice": 45000,
+          "baseAmount": 675000,
+          "status": "CONFIRMED",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        },
+        {
+          "id": 7,
+          "menuItem": {
+            "id": 5,
+            "name": "Mi Quang tom thit",
+            "unitPrice": 48000,
+            "dailyLimit": 40
+          },
+          "companyName": "Cong ty Nam Son",
+          "deliveryDate": "2026-12-18",
+          "quantity": 20,
+          "unitPrice": 48000,
+          "baseAmount": 960000,
+          "status": "PENDING",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        },
+        {
+          "id": 8,
+          "menuItem": {
+            "id": 2,
+            "name": "Com suon nuong",
+            "unitPrice": 50000,
+            "dailyLimit": 50
+          },
+          "companyName": "Cong ty Bac Ha",
+          "deliveryDate": "2026-12-18",
+          "quantity": 12,
+          "unitPrice": 50000,
+          "baseAmount": 600000,
+          "status": "CANCELLED",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders?date=2026-12-18&status=PENDING",
+    "body": null,
+    "status": 200,
+    "response": {
+      "orders": [
+        {
+          "id": 5,
+          "menuItem": {
+            "id": 1,
+            "name": "Com ga xoi mo",
+            "unitPrice": 45000,
+            "dailyLimit": 60
+          },
+          "companyName": "Cong ty Tan Tien",
+          "deliveryDate": "2026-12-18",
+          "quantity": 40,
+          "unitPrice": 45000,
+          "baseAmount": 1800000,
+          "status": "PENDING",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        },
+        {
+          "id": 7,
+          "menuItem": {
+            "id": 5,
+            "name": "Mi Quang tom thit",
+            "unitPrice": 48000,
+            "dailyLimit": 40
+          },
+          "companyName": "Cong ty Nam Son",
+          "deliveryDate": "2026-12-18",
+          "quantity": 20,
+          "unitPrice": 48000,
+          "baseAmount": 960000,
+          "status": "PENDING",
+          "modifyCount": 0,
+          "addedAmount": 0,
+          "lateMinutes": 0,
+          "serviceFee": 0,
+          "vatAmount": 0,
+          "totalAmount": 0,
+          "deliveredDate": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders?date=2026-13-01",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date is not a valid calendar date"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders?status=INVALID",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "Invalid status filter"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "body": {
+      "menuItemId": 4,
+      "companyName": "Capacity verification",
+      "deliveryDate": "2026-12-19",
+      "quantity": 10
+    },
+    "status": 409,
+    "response": {
+      "error": "Not enough portions remaining"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "body": {
+      "menuItemId": 4,
+      "companyName": "Capacity verification",
+      "deliveryDate": "2026-12-19",
+      "quantity": 4
+    },
+    "status": 400,
+    "response": {
+      "error": "quantity must be a whole number >= 5"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "body": {
+      "menuItemId": 4,
+      "companyName": "Capacity verification",
+      "deliveryDate": "2026-12-16",
+      "quantity": 10
+    },
+    "status": 400,
+    "response": {
+      "error": "deliveryDate must be after today"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "body": {
+      "menuItemId": 4,
+      "companyName": "Capacity verification",
+      "deliveryDate": "2026-12-19",
+      "quantity": 5
+    },
+    "status": 201,
+    "response": {
+      "order": {
+        "id": 23,
+        "menuItem": {
+          "id": 4,
+          "name": "Com chay thap cam",
+          "unitPrice": 40000,
+          "dailyLimit": 30
+        },
+        "companyName": "Capacity verification",
+        "deliveryDate": "2026-12-19",
+        "quantity": 5,
+        "unitPrice": 40000,
+        "baseAmount": 200000,
+        "status": "PENDING",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/2/confirm",
+    "body": null,
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 2,
+        "menuItem": {
+          "id": 2,
+          "name": "Com suon nuong",
+          "unitPrice": 50000,
+          "dailyLimit": 50
+        },
+        "companyName": "Cong ty Minh Long",
+        "deliveryDate": "2026-12-16",
+        "quantity": 20,
+        "unitPrice": 50000,
+        "baseAmount": 1000000,
+        "status": "CONFIRMED",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/2/confirm",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only PENDING orders with an unexpired delivery date can be confirmed"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/999999/confirm",
+    "body": null,
+    "status": 404,
+    "response": {
+      "error": "Order not found"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders/5",
+    "body": null,
+    "status": 200,
+    "response": {
+      "history": [],
+      "order": {
+        "id": 5,
+        "menuItem": {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        "companyName": "Cong ty Tan Tien",
+        "deliveryDate": "2026-12-18",
+        "quantity": 40,
+        "unitPrice": 45000,
+        "baseAmount": 1800000,
+        "status": "PENDING",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": 46
+    },
+    "status": 409,
+    "response": {
+      "error": "Not enough portions remaining"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders/5",
+    "body": null,
+    "status": 200,
+    "response": {
+      "history": [],
+      "order": {
+        "id": 5,
+        "menuItem": {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        "companyName": "Cong ty Tan Tien",
+        "deliveryDate": "2026-12-18",
+        "quantity": 40,
+        "unitPrice": 45000,
+        "baseAmount": 1800000,
+        "status": "PENDING",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": 45
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 5,
+        "menuItem": {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        "companyName": "Cong ty Tan Tien",
+        "deliveryDate": "2026-12-18",
+        "quantity": 45,
+        "unitPrice": 45000,
+        "baseAmount": 1800000,
+        "status": "PENDING",
+        "modifyCount": 1,
+        "addedAmount": 225000,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      },
+      "history": [
+        {
+          "id": 1,
+          "orderId": 5,
+          "oldQuantity": 40,
+          "newQuantity": 45,
+          "addedBoxes": 5,
+          "fee": 225000,
+          "createdAt": "2026-12-16"
+        }
+      ],
+      "fee": 225000
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/orders/5",
+    "body": null,
+    "status": 200,
+    "response": {
+      "history": [
+        {
+          "id": 1,
+          "orderId": 5,
+          "oldQuantity": 40,
+          "newQuantity": 45,
+          "addedBoxes": 5,
+          "fee": 225000,
+          "createdAt": "2026-12-16"
+        }
+      ],
+      "order": {
+        "id": 5,
+        "menuItem": {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        "companyName": "Cong ty Tan Tien",
+        "deliveryDate": "2026-12-18",
+        "quantity": 45,
+        "unitPrice": 45000,
+        "baseAmount": 1800000,
+        "status": "PENDING",
+        "modifyCount": 1,
+        "addedAmount": 225000,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {},
+    "status": 400,
+    "response": {
+      "error": "newQuantity must add 1 to 30 whole portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": 45
+    },
+    "status": 400,
+    "response": {
+      "error": "newQuantity must add 1 to 30 whole portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": 76
+    },
+    "status": 400,
+    "response": {
+      "error": "newQuantity must add 1 to 30 whole portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": 45.5
+    },
+    "status": 400,
+    "response": {
+      "error": "Invalid JSON payload"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/5/quantity",
+    "body": {
+      "newQuantity": "46"
+    },
+    "status": 400,
+    "response": {
+      "error": "Invalid JSON payload"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/9/quantity",
+    "body": {
+      "newQuantity": 19
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/3/quantity",
+    "body": {
+      "newQuantity": 26
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/quantity",
+    "body": {
+      "newQuantity": 31
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/8/quantity",
+    "body": {
+      "newQuantity": 13
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/999999/quantity",
+    "body": {
+      "newQuantity": 6
+    },
+    "status": 404,
+    "response": {
+      "error": "Order not found"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/10/quantity",
+    "body": {
+      "newQuantity": 35
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 10,
+        "menuItem": {
+          "id": 3,
+          "name": "Bun bo Hue",
+          "unitPrice": 55000,
+          "dailyLimit": 40
+        },
+        "companyName": "Cong ty Thanh Cong",
+        "deliveryDate": "2026-12-21",
+        "quantity": 35,
+        "unitPrice": 55000,
+        "baseAmount": 1100000,
+        "status": "CONFIRMED",
+        "modifyCount": 1,
+        "addedAmount": 797500,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      },
+      "history": [
+        {
+          "id": 2,
+          "orderId": 10,
+          "oldQuantity": 20,
+          "newQuantity": 35,
+          "addedBoxes": 15,
+          "fee": 797500,
+          "createdAt": "2026-12-16"
+        }
+      ],
+      "fee": 797500
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/7/quantity",
+    "body": {
+      "newQuantity": 21
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 7,
+        "menuItem": {
+          "id": 5,
+          "name": "Mi Quang tom thit",
+          "unitPrice": 48000,
+          "dailyLimit": 40
+        },
+        "companyName": "Cong ty Nam Son",
+        "deliveryDate": "2026-12-18",
+        "quantity": 21,
+        "unitPrice": 48000,
+        "baseAmount": 960000,
+        "status": "PENDING",
+        "modifyCount": 1,
+        "addedAmount": 48000,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      },
+      "history": [
+        {
+          "id": 3,
+          "orderId": 7,
+          "oldQuantity": 20,
+          "newQuantity": 21,
+          "addedBoxes": 1,
+          "fee": 48000,
+          "createdAt": "2026-12-16"
+        }
+      ],
+      "fee": 48000
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/7/quantity",
+    "body": {
+      "newQuantity": 22
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 7,
+        "menuItem": {
+          "id": 5,
+          "name": "Mi Quang tom thit",
+          "unitPrice": 48000,
+          "dailyLimit": 40
+        },
+        "companyName": "Cong ty Nam Son",
+        "deliveryDate": "2026-12-18",
+        "quantity": 22,
+        "unitPrice": 48000,
+        "baseAmount": 960000,
+        "status": "PENDING",
+        "modifyCount": 2,
+        "addedAmount": 96000,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      },
+      "history": [
+        {
+          "id": 3,
+          "orderId": 7,
+          "oldQuantity": 20,
+          "newQuantity": 21,
+          "addedBoxes": 1,
+          "fee": 48000,
+          "createdAt": "2026-12-16"
+        },
+        {
+          "id": 4,
+          "orderId": 7,
+          "oldQuantity": 21,
+          "newQuantity": 22,
+          "addedBoxes": 1,
+          "fee": 48000,
+          "createdAt": "2026-12-16"
+        }
+      ],
+      "fee": 48000
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/7/quantity",
+    "body": {
+      "newQuantity": 23
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/deliver",
+    "body": {
+      "lateMinutes": -1
+    },
+    "status": 400,
+    "response": {
+      "error": "lateMinutes must be a nonnegative integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/deliver",
+    "body": {
+      "lateMinutes": 1.5
+    },
+    "status": 400,
+    "response": {
+      "error": "Invalid JSON payload"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/deliver",
+    "body": {
+      "lateMinutes": "abc"
+    },
+    "status": 400,
+    "response": {
+      "error": "Invalid JSON payload"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/deliver",
+    "body": null,
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 1,
+        "menuItem": {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        "companyName": "Cong ty An Phat",
+        "deliveryDate": "2026-12-16",
+        "quantity": 30,
+        "unitPrice": 45000,
+        "baseAmount": 1350000,
+        "status": "DELIVERED",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 68000,
+        "vatAmount": 113000,
+        "totalAmount": 1531000,
+        "deliveredDate": "2026-12-16"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/2/deliver",
+    "body": {
+      "lateMinutes": 30
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 2,
+        "menuItem": {
+          "id": 2,
+          "name": "Com suon nuong",
+          "unitPrice": 50000,
+          "dailyLimit": 50
+        },
+        "companyName": "Cong ty Minh Long",
+        "deliveryDate": "2026-12-16",
+        "quantity": 20,
+        "unitPrice": 50000,
+        "baseAmount": 1000000,
+        "status": "DELIVERED",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 30,
+        "serviceFee": 0,
+        "vatAmount": 80000,
+        "totalAmount": 1080000,
+        "deliveredDate": "2026-12-16"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/20/deliver",
+    "body": {
+      "lateMinutes": 29
+    },
+    "status": 200,
+    "response": {
+      "order": {
+        "id": 20,
+        "menuItem": {
+          "id": 3,
+          "name": "Bun bo Hue",
+          "unitPrice": 55000,
+          "dailyLimit": 40
+        },
+        "companyName": "Cong ty Duc Thanh",
+        "deliveryDate": "2026-12-16",
+        "quantity": 20,
+        "unitPrice": 55000,
+        "baseAmount": 1100000,
+        "status": "DELIVERED",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 29,
+        "serviceFee": 55000,
+        "vatAmount": 92000,
+        "totalAmount": 1247000,
+        "deliveredDate": "2026-12-16"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/confirm",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only PENDING orders with an unexpired delivery date can be confirmed"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/1/quantity",
+    "body": {
+      "newQuantity": 31
+    },
+    "status": 409,
+    "response": {
+      "error": "Order state, kitchen cutoff or change limit prevents increasing portions"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/3/deliver",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only CONFIRMED orders scheduled today can be delivered"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/4/deliver",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only CONFIRMED orders scheduled today can be delivered"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders/999999/deliver",
+    "body": null,
+    "status": 404,
+    "response": {
+      "error": "Order not found"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/menu-items",
+    "body": null,
+    "status": 200,
+    "response": {
+      "menuItems": [
+        {
+          "id": 1,
+          "name": "Com ga xoi mo",
+          "unitPrice": 45000,
+          "dailyLimit": 60
+        },
+        {
+          "id": 2,
+          "name": "Com suon nuong",
+          "unitPrice": 50000,
+          "dailyLimit": 50
+        },
+        {
+          "id": 3,
+          "name": "Bun bo Hue",
+          "unitPrice": 55000,
+          "dailyLimit": 40
+        },
+        {
+          "id": 4,
+          "name": "Com chay thap cam",
+          "unitPrice": 40000,
+          "dailyLimit": 30
+        },
+        {
+          "id": 5,
+          "name": "Mi Quang tom thit",
+          "unitPrice": 48000,
+          "dailyLimit": 40
+        },
+        {
+          "id": 6,
+          "name": "Com ca kho to",
+          "unitPrice": 52000,
+          "dailyLimit": 30
+        }
+      ]
+    }
+  }
+]

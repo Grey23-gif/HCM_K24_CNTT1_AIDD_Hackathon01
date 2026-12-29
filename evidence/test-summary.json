@@ -1,0 +1,14 @@
+[
+  {
+    "suite": "com.cateringbox.OrderApiTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  {
+    "suite": "com.cateringbox.service.MoneyTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0
+  }
+]

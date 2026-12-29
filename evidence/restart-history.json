@@ -1,0 +1,35 @@
+{
+  "order": {
+    "id": 5,
+    "menuItem": {
+      "id": 1,
+      "name": "Com ga xoi mo",
+      "unitPrice": 45000,
+      "dailyLimit": 60
+    },
+    "companyName": "Cong ty Tan Tien",
+    "deliveryDate": "2026-12-18",
+    "quantity": 45,
+    "unitPrice": 45000,
+    "baseAmount": 1800000,
+    "status": "PENDING",
+    "modifyCount": 1,
+    "addedAmount": 225000,
+    "lateMinutes": 0,
+    "serviceFee": 0,
+    "vatAmount": 0,
+    "totalAmount": 0,
+    "deliveredDate": null
+  },
+  "history": [
+    {
+      "id": 1,
+      "orderId": 5,
+      "oldQuantity": 40,
+      "newQuantity": 45,
+      "addedBoxes": 5,
+      "fee": 225000,
+      "createdAt": "2026-12-16"
+    }
+  ]
+}

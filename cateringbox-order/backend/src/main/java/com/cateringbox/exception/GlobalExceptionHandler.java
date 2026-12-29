@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+  @ExceptionHandler(ArithmeticException.class)
+  public ResponseEntity<ApiErrorResponse> handleAmountOverflow(ArithmeticException ex) {
+    return ResponseEntity.badRequest().body(new ApiErrorResponse("Amount exceeds supported range"));
+  }
   @ExceptionHandler(ApiException.class)
   public ResponseEntity<ApiErrorResponse> handleApiException(ApiException ex) {
     return ResponseEntity.status(ex.getStatus()).body(new ApiErrorResponse(ex.getMessage()));

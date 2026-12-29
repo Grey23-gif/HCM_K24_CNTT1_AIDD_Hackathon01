@@ -1,0 +1,47 @@
+[
+  {
+    "body": {
+      "menuItemId": 6,
+      "companyName": "Concurrent capacity 0",
+      "deliveryDate": "2026-12-28",
+      "quantity": 20
+    },
+    "status": 409,
+    "response": {
+      "error": "Not enough portions remaining"
+    }
+  },
+  {
+    "body": {
+      "menuItemId": 6,
+      "companyName": "Concurrent capacity 1",
+      "deliveryDate": "2026-12-28",
+      "quantity": 20
+    },
+    "status": 201,
+    "response": {
+      "order": {
+        "id": 24,
+        "menuItem": {
+          "id": 6,
+          "name": "Com ca kho to",
+          "unitPrice": 52000,
+          "dailyLimit": 30
+        },
+        "companyName": "Concurrent capacity 1",
+        "deliveryDate": "2026-12-28",
+        "quantity": 20,
+        "unitPrice": 52000,
+        "baseAmount": 1040000,
+        "status": "PENDING",
+        "modifyCount": 0,
+        "addedAmount": 0,
+        "lateMinutes": 0,
+        "serviceFee": 0,
+        "vatAmount": 0,
+        "totalAmount": 0,
+        "deliveredDate": null
+      }
+    }
+  }
+]
